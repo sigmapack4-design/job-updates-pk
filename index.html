@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Updates PK — Latest Jobs in Pakistan</title>
+<meta name="description" content="Latest Pakistan job headlines — Army, Police, Bank, Teaching, Health, Engineering and Government jobs, updated automatically with links to the original sources.">
+<style>
+  :root{
+    --ink:#17202b;
+    --ink-soft:#3d4a5c;
+    --glass:rgba(255,255,255,.55);
+    --glass-strong:rgba(255,255,255,.68);
+    --stroke:rgba(255,255,255,.5);
+    --shadow:0 18px 50px rgba(31,45,71,.18);
+    --radius:24px;
+    --accent:#e8590c;
+    --accent2:#f59f00;
+    --chip:rgba(255,255,255,.65);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, #ffe3c2 0%, transparent 60%),
+      radial-gradient(900px 700px at -10% 20%, #bfe3ff 0%, transparent 55%),
+      radial-gradient(1000px 800px at 50% 110%, #d9f4e3 0%, transparent 60%),
+      linear-gradient(160deg,#eef4fb 0%,#fdf3e7 55%,#eafaf1 100%);
+    background-attachment:fixed;
+    position:relative;
+  }
+  /* soft scenic blur blobs */
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:0}
+  .blob.b1{width:480px;height:480px;background:#ffd8a8;top:-140px;right:-100px}
+  .blob.b2{width:420px;height:420px;background:#a5d8ff;bottom:-160px;left:-120px}
+  .blob.b3{width:300px;height:300px;background:#b2f2bb;top:45%;left:55%}
+
+  .shell{
+    position:relative;z-index:1;
+    display:flex;gap:18px;
+    max-width:1240px;margin:0 auto;
+    padding:22px 18px 34px;
+  }
+
+  /* ---------- left icon rail ---------- */
+  .rail{
+    flex:0 0 64px;
+    align-self:flex-start;
+    position:sticky;top:22px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:14px 0;
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    border:1px solid var(--stroke);
+    border-radius:999px;
+    box-shadow:var(--shadow);
+  }
+  .rail button{
+    width:44px;height:44px;border:none;border-radius:50%;
+    background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);transition:background .2s,color .2s;
+  }
+  .rail button svg{width:21px;height:21px}
+  .rail button:hover{background:rgba(255,255,255,.75)}
+  .rail button.active{background:var(--ink);color:#fff}
+  .rail .logo-dot{
+    width:44px;height:44px;border-radius:50%;margin-bottom:6px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(232,89,12,.35);
+  }
+
+  /* ---------- main panel ---------- */
+  .panel{
+    flex:1;min-width:0;
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    border:1px solid var(--stroke);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px 22px 26px;
+  }
+  .topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .brand h1{font-size:24px;letter-spacing:-.3px}
+  .brand p{font-size:12.5px;color:var(--ink-soft)}
+  .search{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.75);
+    border:1px solid var(--stroke);border-radius:999px;
+    padding:9px 16px;min-width:min(320px,100%);
+    box-shadow:inset 0 1px 4px rgba(31,45,71,.06);
+  }
+  .search svg{width:17px;height:17px;color:var(--ink-soft);flex:0 0 auto}
+  .search input{border:none;outline:none;background:transparent;font-size:14px;width:100%;color:var(--ink)}
+
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+  .pill{
+    border:1px solid var(--stroke);cursor:pointer;
+    background:var(--chip);color:var(--ink-soft);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    padding:7px 15px;border-radius:999px;font-size:13px;font-weight:600;
+    transition:all .18s;
+  }
+  .pill:hover{background:#fff}
+  .pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:0;
+    border-radius:20px;overflow:hidden;
+    border:1px solid var(--stroke);
+    background:var(--glass-strong);
+    box-shadow:0 14px 34px rgba(31,45,71,.14);
+    margin-bottom:24px;
+  }
+  .hero-art{
+    min-height:230px;
+    background:
+      radial-gradient(420px 220px at 80% 0%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(500px 300px at 10% 110%, #7a1f04 0%, transparent 55%),
+      linear-gradient(130deg,#ff922b 0%,#f76707 45%,#d9480f 75%,#862e05 100%);
+    position:relative;
+  }
+  .hero-art::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(160px 160px at 78% 68%, rgba(255,212,59,.75), transparent 70%),
+      radial-gradient(90px 90px at 62% 30%, rgba(255,255,255,.35), transparent 70%);
+  }
+  .hero-art .art-label{
+    position:absolute;left:20px;bottom:16px;z-index:1;
+    color:#fff;font-weight:800;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;
+    text-shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+  .hero-body{padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    font-size:11px;font-weight:700;letter-spacing:.4px;
+    padding:4px 10px;border-radius:999px;
+    background:rgba(232,89,12,.14);color:#c2410c;border:1px solid rgba(232,89,12,.25);
+  }
+  .chip.plain{background:rgba(255,255,255,.7);color:var(--ink-soft);border-color:var(--stroke)}
+  .hero-body h2{font-size:clamp(19px,2.4vw,26px);line-height:1.25;letter-spacing:-.3px}
+  .meta{font-size:13px;color:var(--ink-soft)}
+  .hero-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    text-decoration:none;font-size:14px;font-weight:700;
+    padding:10px 20px;border-radius:999px;cursor:pointer;border:1px solid transparent;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn svg{width:15px;height:15px}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:#000}
+  .btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);border-color:var(--stroke)}
+  .btn.ghost.saved{background:#ffe8cc;color:#c2410c;border-color:#fdba74}
+
+  /* ---------- rows & grid ---------- */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 12px}
+  .section-head h3{font-size:17px;letter-spacing:-.2px}
+  .section-head span{font-size:12px;color:var(--ink-soft)}
+  .row-scroll{
+    display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;
+    scrollbar-width:thin;
+  }
+  .mini-card{
+    flex:0 0 250px;text-decoration:none;color:inherit;
+    background:var(--glass-strong);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border:1px solid var(--stroke);border-radius:18px;
+    padding:15px 16px;box-shadow:0 8px 22px rgba(31,45,71,.10);
+    display:flex;flex-direction:column;gap:8px;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .mini-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(31,45,71,.16)}
+  .mini-card h4{font-size:14.5px;line-height:1.35}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;
+  }
+  .card{
+    text-decoration:none;color:inherit;
+    background:var(--glass-strong);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border:1px solid var(--stroke);border-radius:18px;
+    padding:16px 17px;box-shadow:0 8px 22px rgba(31,45,71,.10);
+    display:flex;flex-direction:column;gap:9px;min-height:138px;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(31,45,71,.16)}
+  .card h4{font-size:15px;line-height:1.4}
+  .card .meta{margin-top:auto}
+  .cat-band{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .cat-band.Army{background:linear-gradient(90deg,#2b8a3e,#51cf66)}
+  .cat-band.Police{background:linear-gradient(90deg,#1971c2,#4dabf7)}
+  .cat-band.Bank{background:linear-gradient(90deg,#6741d9,#9775fa)}
+  .cat-band.Teaching{background:linear-gradient(90deg,#e67700,#fab005)}
+  .cat-band.Health{background:linear-gradient(90deg,#c2255c,#f06595)}
+  .cat-band.Engineering{background:linear-gradient(90deg,#0b7285,#22b8cf)}
+  .cat-band.Government{background:linear-gradient(90deg,#495057,#adb5bd)}
+  .empty{
+    padding:34px 20px;text-align:center;color:var(--ink-soft);font-size:14.5px;
+    background:var(--glass-strong);border:1px dashed rgba(23,32,43,.25);border-radius:18px;
+  }
+  footer{margin-top:24px;font-size:12px;color:var(--ink-soft);text-align:center;line-height:1.6}
+  .hidden{display:none !important}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:720px){
+    .shell{flex-direction:column;padding:14px 12px 96px;gap:12px}
+    .panel{padding:17px 15px 20px;border-radius:20px}
+    .hero{grid-template-columns:1fr}
+    .hero-art{min-height:130px}
+    .rail{
+      position:fixed;left:50%;transform:translateX(-50%);
+      top:auto;bottom:14px;z-index:50;
+      flex-direction:row;padding:8px 14px;gap:6px;
+    }
+    .rail .logo-dot{display:none}
+    .brand h1{font-size:21px}
+    .grid{grid-template-columns:1fr}
+    .mini-card{flex-basis:215px}
+  }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="shell">
+  <!-- left icon rail -->
+  <nav class="rail" aria-label="Main">
+    <div class="logo-dot">J</div>
+    <button id="rail-search" title="Search" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    </button>
+    <button class="active" data-rail="all" title="Home" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    </button>
+    <button data-rail="jobs" title="Jobs" aria-label="Jobs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/><path d="M2.5 12.5h19"/></svg>
+    </button>
+    <button id="rail-saved" title="Saved jobs" aria-label="Saved jobs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>
+    </button>
+    <button id="rail-top" title="Back to top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.1-1.63-2-3.46-2.49 1a7 7 0 0 0-2.42-1.4L13.66 2.6h-3.32L9.95 5.1a7 7 0 0 0-2.42 1.4l-2.49-1-2 3.46L5.14 10.6A7 7 0 0 0 5 12c0 .48.05.94.14 1.4L3.04 15.03l2 3.46 2.49-1a7 7 0 0 0 2.42 1.4l.39 2.51h3.32l.39-2.51a7 7 0 0 0 2.42-1.4l2.49 1 2-3.46-2.1-1.63c.09-.46.14-.92.14-1.4Z"/></svg>
+    </button>
+  </nav>
+
+  <!-- main glass panel -->
+  <main class="panel">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Job Updates PK</h1>
+        <p>Latest jobs in Pakistan — headlines link to the original source. <span id="updated"></span></p>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Search jobs" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="pills" id="pills"></div>
+
+    <section id="hero-wrap"></section>
+
+    <div class="section-head">
+      <h3>Closing Soon / Latest</h3><span>freshest first</span>
+    </div>
+    <div class="row-scroll" id="row"></div>
+
+    <div class="section-head" style="margin-top:10px">
+      <h3>Latest Jobs</h3><span id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">No jobs found. Try a different search or category — or check back soon, listings refresh regularly.</div>
+
+    <footer>
+      Job Updates PK lists headlines only; every card opens the original publisher's article.
+      Data: Google News RSS, refreshed automatically. Always verify deadlines on the official source before applying.
+    </footer>
+  </main>
+</div>
+
+<script>
+const CATEGORIES = ["All","Army","Police","Bank","Teaching","Health","Engineering","Government"];
+let allJobs = [];
+let activeCat = "All";
+let showSavedOnly = false;
+
+const $ = s => document.querySelector(s);
+const saved = new Set(JSON.parse(localStorage.getItem("jupk-saved") || "[]"));
+
+function fmtDate(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+function esc(s){
+  return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function persistSaved(){ localStorage.setItem("jupk-saved", JSON.stringify([...saved])); }
+
+function renderPills(){
+  $("#pills").innerHTML = CATEGORIES.map(c =>
+    `<button class="pill ${c===activeCat && !showSavedOnly ? "active":""}" data-cat="${c}">${c}</button>`).join("");
+  document.querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => {
+    activeCat = b.dataset.cat; showSavedOnly = false; render();
+  }));
+}
+
+function heroHTML(j){
+  const isSaved = saved.has(j.link);
+  return `<article class="hero">
+    <div class="hero-art"><span class="art-label">Newest Job</span></div>
+    <div class="hero-body">
+      <div class="chips"><span class="chip">${esc(j.category)}</span><span class="chip plain">Latest</span></div>
+      <h2>${esc(j.title)}</h2>
+      <p class="meta">${esc(j.source)}${j.date ? " · " + fmtDate(j.date) : ""}</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="${esc(j.link)}" target="_blank" rel="noopener">View Job
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+        <button class="btn ghost ${isSaved ? "saved":""}" data-save="${esc(j.link)}">${isSaved ? "Saved" : "Save"}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function miniHTML(j){
+  return `<a class="mini-card" href="${esc(j.link)}" target="_blank" rel="noopener">
+    <div class="cat-band ${esc(j.category)}"></div>
+    <h4>${esc(j.title)}</h4>
+    <p class="meta">${esc(j.source)}${j.date ? " · " + fmtDate(j.date) : ""}</p>
+  </a>`;
+}
+function cardHTML(j){
+  return `<a class="card" href="${esc(j.link)}" target="_blank" rel="noopener">
+    <div class="chips"><span class="chip">${esc(j.category)}</span></div>
+    <h4>${esc(j.title)}</h4>
+    <p class="meta">${esc(j.source)}${j.date ? " · " + fmtDate(j.date) : ""}</p>
+  </a>`;
+}
+
+function currentList(){
+  const q = $("#search").value.trim().toLowerCase();
+  return allJobs.filter(j => {
+    if(showSavedOnly && !saved.has(j.link)) return false;
+    if(!showSavedOnly && activeCat !== "All" && j.category !== activeCat) return false;
+    if(q && !(j.title + " " + j.source + " " + j.category).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function render(){
+  renderPills();
+  const list = currentList();
+  const heroWrap = $("#hero-wrap");
+  if(!showSavedOnly && activeCat === "All" && !$("#search").value.trim() && list.length){
+    heroWrap.innerHTML = heroHTML(list[0]);
+    heroWrap.classList.remove("hidden");
+  } else {
+    heroWrap.classList.add("hidden");
+    heroWrap.innerHTML = "";
+  }
+  const rest = (heroWrap.classList.contains("hidden") ? list : list.slice(1));
+  $("#row").innerHTML = rest.slice(0, 10).map(miniHTML).join("");
+  $("#grid").innerHTML = rest.map(cardHTML).join("");
+  $("#count").textContent = list.length ? list.length + " jobs" : "";
+  $("#empty").classList.toggle("hidden", list.length > 0);
+  document.querySelectorAll("[data-save]").forEach(b => b.addEventListener("click", () => {
+    const link = b.dataset.save;
+    if(saved.has(link)) saved.delete(link); else saved.add(link);
+    persistSaved(); render();
+  }));
+}
+
+$("#search").addEventListener("input", render);
+$("#rail-search").addEventListener("click", () => { $("#search").focus(); window.scrollTo({top:0, behavior:"smooth"}); });
+$("#rail-top").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+$("#rail-saved").addEventListener("click", () => { showSavedOnly = !showSavedOnly; render(); });
+document.querySelectorAll("[data-rail]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-rail]").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  activeCat = "All"; showSavedOnly = false; render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}));
+
+fetch("jobs.json", {cache:"no-store"})
+  .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    allJobs = Array.isArray(data.jobs) ? data.jobs : [];
+    if(data.updated_at){
+      $("#updated").textContent = "Updated " + new Date(data.updated_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) + ".";
+    }
+    render();
+  })
+  .catch(() => {
+    $("#empty").textContent = "Job listings could not be loaded right now. Please refresh the page in a little while.";
+    $("#empty").classList.remove("hidden");
+  });
+</script>
+</body>
+</html>
